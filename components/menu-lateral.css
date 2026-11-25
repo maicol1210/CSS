@@ -2,6 +2,9 @@
   background-color: #0f8837;
   padding: var(--espaciado-medio);
   border-radius: var(--espaciado-pequeno);
+  display: flex;
+  flex-direction: column;
+  gap: var(--espaciado-grande);
 }
 
 .menu-lateral__title {

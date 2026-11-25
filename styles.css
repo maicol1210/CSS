@@ -35,9 +35,8 @@ body {
   color: white;
   padding: 40px 20px;
   display: flex;
-  flex-direction: column;
+  justify-content: space-between;
   align-items: center;
-  gap: 15px;
 }
 
 .header__list {
@@ -45,6 +44,8 @@ body {
   display: flex;
   gap: 20px;
   padding: 0;
+   display: flex;
+  gap: var(--espaciado-medio);
 }
 
 .header__link {
@@ -53,16 +54,19 @@ body {
   font-weight: 600;
 }
 
-/* Contenedor que pone el catálogo y el menú lateral lado a lado */
-.contenedor-principal {
-  display: grid;
-  grid-template-columns: 1fr 250px;
+.header__title {
+  text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.8);
+}
+
+
+.main-wrapper {
+  display: flex;
+  flex: 1;
   gap: var(--espaciado-grande);
-  margin-top: var(--espaciado-grande);
-  align-items: start;
 }
 
 .catalogo-seccion {
+  flex: 1;
   background-color: #f8f9fa;
   padding: var(--espaciado-grande);
 }
@@ -74,6 +78,9 @@ body {
   text-align: center;
   padding: var(--espaciado-medio);
   margin-top: var(--espaciado-grande);
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
 }
 
 .footer__social-list {
@@ -88,4 +95,10 @@ body {
 .footer__social-link {
   color: white;
   text-decoration: none;
+}
+
+.app-layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
 }

@@ -1,17 +1,13 @@
-## Hallazgos: Arquitectura BEM y Modularidad
+## Hallazgos: Arquitectura Total con Flexbox
 
-### 1. ¿Qué significa la sigla BEM y cómo se escribe visualmente?
+### 1. Comportamiento de `min-height: 100vh` y `flex-direction: column` en `.app-layout`
+Al asignar `display: flex` y `flex-direction: column` junto con `min-height: 100vh` al contenedor global `.app-layout`, toda la estructura de la página pasa a comportarse como una columna flexible que ocupa como mínimo el 100% de la altura visible de la pantalla. Al combinar esto con la propiedad `flex: 1` en el contenedor central (`.main-wrapper`), dicho bloque absorbe todo el espacio vertical sobrante y empuja automáticamente el `<footer>` hasta el borde inferior de la ventana (patrón *Sticky Footer*), evitando que quede flotando a mitad de pantalla cuando hay poco contenido.
 
-**BEM** significa **Bloque, Elemento, Modificador** (_Block, Element, Modifier_). Es una convención de nomenclatura para clases CSS que organiza la interfaz en componentes independientes:
+### 2. Ventajas de usar `gap` con Variables CSS frente a márgenes tradicionales (`margin`)
+La propiedad `gap` aplica separación exclusivamente **entre** los elementos hijos de un contenedor flexible sin agregar espacios adicionales en los bordes exteriores (primero y último elemento), lo que elimina la necesidad de usar selectores extra como `:last-child` para limpiar márgenes sobrantes. Además, al vincular `gap` con Custom Properties (como `var(--espaciado-medio)` y `var(--espaciado-grande)`), se garantiza un ritmo visual consistente en toda la aplicación y se facilita el mantenimiento desde un único lugar en el `:root`.
 
-- **Bloque (`.bloque`):** Representa un componente independiente y reutilizable (ejemplo: `.card`, `.btn`, `.menu-lateral`).
-- **Elemento (`.bloque__elemento`):** Es una parte interna que pertenece a un bloque y no tiene sentido por sí sola. Se escribe con **doble guion bajo `__`** (ejemplo: `.card__title`, `.card__price`).
-- **Modificador (`.bloque--modificador`):** Define una variación de apariencia o estado de un bloque o elemento. Se escribe con **doble guion medio `--`** (ejemplo: `.card--destacada`, `.btn--destacado`).
-
-### 2. ¿Por qué dividir el CSS en varios archivos facilita el trabajo colaborativo?
-
-Separar la hoja de estilos maestra en pequeños módulos independientes (`cards.css`, `boton.css`, `menu-lateral.css`) permite que varios desarrolladores trabajen al mismo tiempo en distintos componentes sin pisarse el código ni generar conflictos al hacer _merge_ en Git. Además, hace que encontrar y corregir errores visuales sea mucho más rápido que buscar en un solo archivo gigante.
-
-### 3. ¿Cómo evita esta metodología la guerra de especificidad (Cascada)?
-
-Tradicionalmente, al anidar selectores (como `aside ul li a` o `.catalogo article h2`), el peso de especificidad sube y obliga a usar selectores cada vez más largos o `!important` para sobrescribir estilos. Con BEM, cada etiqueta recibe su propia clase plana y única (ejemplo: `.menu-lateral__link`), manteniendo todos los selectores en un **peso plano de 10 (una sola clase)**. Esto elimina colisiones accidentales y hace que los estilos sean totalmente predecibles.
+### 3. Sinergia entre BEM, Variables CSS y Flexbox en las tarjetas (`.card`)
+Estas tres herramientas se complementan para lograr componentes modulares y visualmente uniformes:
+* **Metodología BEM:** Define una jerarquía clara e independiente (`.card`, `.card__title`, `.card__description`, `.card__price`) que evita colisiones de estilos con otros bloques de la página.
+* **Variables CSS:** Estandarizan los colores, bordes y espaciados internos para mantener coherencia visual entre las tarjetas base y sus modificadores (`.card--destacada`).
+* **Flexbox:** Al configurar `.card` con `display: flex`, `flex-direction: column` y `height: 100%`, junto con `flex-grow: 1` en `.card__description`, la descripción actúa como un resorte que absorbe la diferencia de altura del texto, logrando que todos los botones de acción (`.btn--comprar`) queden perfectamente alineados en la base inferior de cada tarjeta.
