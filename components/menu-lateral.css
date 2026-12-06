@@ -1,4 +1,5 @@
 .menu-lateral {
+   grid-area: sidebar;
   background-color: #0f8837;
   padding: var(--espaciado-medio);
   border-radius: var(--espaciado-pequeno);

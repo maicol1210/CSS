@@ -1,6 +1,6 @@
 .catalogo {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
   gap: var(--espaciado-medio);
   margin-top: var(--espaciado-medio);
 }
@@ -16,8 +16,9 @@
   justify-content: space-between;
 }
 
-/* Modificador BEM para la tarjeta destacada */
+
 .card--destacada {
+   grid-column: span 2;
   border: 3px solid #ff5722;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
 }
@@ -25,6 +26,7 @@
 .card__title {
   font-size: 1.25rem;
   margin-bottom: var(--espaciado-pequeno);
+   margin-right: 65px;
 }
 
 .card__description {
